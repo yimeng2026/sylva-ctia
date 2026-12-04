@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CTIA · 临床试验智能审计平台</title>
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<header class="topbar">
+  <div class="brand"><span class="logo">◈</span>
+    <div><h1>CTIA · 临床试验智能审计平台</h1>
+    <p class="sub">Clinical Trial Integrity Audit — 多信号融合 · 期刊内混杂控制 · 基率感知分诊</p></div>
+  </div>
+  <div class="pill warn" id="disc">仅辅助人工复核，不作独立判定</div>
+</header>
+
+<main>
+  <!-- KPI -->
+  <section class="kpis" id="kpis"></section>
+
+  <div class="cols">
+    <!-- left: queue -->
+    <section class="card panel">
+      <div class="ph"><h2>可疑试验审计队列</h2><span class="muted" id="qCount"></span></div>
+      <div class="filters">
+        <div class="segs" id="tierSeg">
+          <button data-t="" class="on">全部</button>
+          <button data-t="A">A 优先</button>
+          <button data-t="B">B</button>
+          <button data-t="C">C</button>
+          <button data-t="D">D</button>
+        </div>
+        <input id="q" placeholder="搜索标题 / 期刊 / PMID">
+        <select id="jr"><option value="">全部期刊</option></select>
+      </div>
+      <div class="tbl-wrap"><table id="tbl"><thead><tr>
+        <th>Tier</th><th>期刊内百分位</th><th>RIA</th><th>CARMA</th><th>风险分</th>
+        <th class="l">试验</th><th>真值</th></tr></thead><tbody></tbody></table></div>
+      <div class="pager"><button id="prev">←</button><span id="pg"></span><button id="next">→</button></div>
+    </section>
+
+    <!-- right: triage + eval -->
+    <aside class="side">
+      <section class="card">
+        <div class="ph"><h2>分诊台 · 复核预算</h2></div>
+        <div class="ctl">
+          <label>真实撤稿率 π <b id="piV">5%</b></label>
+          <input type="range" id="pi" min="0.5" max="25" step="0.5" value="5">
+          <label>目标召回 <b id="rcV">80%</b></label>
+          <input type="range" id="rc" min="20" max="95" step="5" value="80">
+        </div>
+        <div class="tri" id="tri"></div>
+        <canvas id="fcurve" width="360" height="140"></canvas>
+        <p class="note">PPV 对阈值不敏感、低 π 下塌至个位数 → 只在<b>高先验子群</b>实用。</p>
+      </section>
+
+      <section class="card">
+        <div class="ph"><h2>系统性能（可证伪）</h2></div>
+        <div id="perf"></div>
+        <div class="brz"><h3>真实基率下 PPV</h3><table id="brz"><tbody></tbody></table>
+        <p class="note">AUC≈0.67 为期刊内分层（控混杂）后的真实判别力；元数据基线塌至 ~0.45。</p></div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<!-- evidence modal -->
+<div id="modal" class="modal"><div class="mbody"><button class="close" id="mClose">×</button><div id="mContent"></div></div></div>
+
+<footer>CTIA v0.1.0 · 数据：11 刊撤稿 RCT 金标 n≈778 · 离线可运行原型 · 论文草稿见 SYLVA-ACCOUNT/paper</footer>
+<script src="/app.js"></script>
+</body></html>

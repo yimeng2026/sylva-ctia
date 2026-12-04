@@ -1,0 +1,56 @@
+# CTIA — Clinical Trial Integrity Audit（临床试验智能审计平台）
+
+可运行的研究诚信智能审计工程原型：**多信号融合 + 期刊内混杂控制 + 基率感知分诊**。
+v0.1.0 · 生成 2026-12-04 · 零第三方依赖 · 离线可跑
+
+## 快速开始（Windows）
+```powershell
+# 方式一：一键（推荐）
+.\start.ps1
+# 方式二：手动
+python build_dataset.py     # 从 data/audit_dataset.json 重建（改了脚本后）
+python server.py 8770       # 起服务
+# 浏览器打开 http://localhost:8770
+```
+`build_dataset.py` 需要 numpy（本机用 `$env:PYTHONPATH="D:\sylva_tools\python_libs"` 或 `pip install numpy`）。
+`server.py` 只用标准库，**运行时无需 numpy / 外网**。
+
+## 它做什么
+输入：临床试验集合（内置 11 刊撤稿 RCT 金标，n≈778，含已缓存的多信号）。
+输出：按“期刊内分位 + 融合风险分”排序的**人工复核队列**，每篇一张**可追溯证据卡片**，
+并按真实撤稿率/复核预算给出**阈值、PPV、每命中复核数(NRR)**。
+
+## 架构
+```
+modules/carma.py     统计取证：CARMA(n/SD, 含 CI→SD 反推) + 数值透明度   —— 确定性、离线
+modules/ensemble.py  多信号融合：RIA+CARMA+注册/元数据 → final_risk + 期刊内百分位 + Tier
+build_dataset.py     数据装配 + 分层 AUC / 基率曲线 → data/audit_dataset.json
+server.py            标准库 REST API + 静态托管 (/api/summary|trials|trial/{id}|triage)
+web/                 深色看板：KPI · 队列 · 证据卡 modal · 分诊台 · 可证伪性能面板
+```
+
+## 设计原则（为何可信，而非“又一个 AI 工具”）
+1. **可证伪评估护甲**：内置期刊内分层 AUC（≈0.672, p=0.0003）与基率 PPV 曲线，把“能不能用”量化。
+2. **混杂控制是方法学护城河**：元数据 AUC 0.979 是年份假象，年份匹配后 0.863 仍是期刊假象 →
+   必须 within-journal 分层，真幅度≈0.70。
+3. **基率诚实**：真实低撤稿率(π=1%)下 PPV 仅 ~2%、对阈值不敏感 → 明确“只作高先验子群的排序预筛，
+   不作独立判定”，分诊台让用户自见预算代价。
+4. **确定性 + 概率双轨**：CARMA/透明度可复算、可审计；LLM RIA 提供语义级判断，两者分列展示、不混黑箱。
+5. **不臆造数据**：CARMA 摘要级覆盖≈8%，其余如实标 unknown（“需全文”），并报告覆盖率。
+
+## 已验证（本机）
+- `/api/summary` → n_trials=778, within_journal_auc=0.672, p=0.0003
+- `/api/trials?tier=A` → 66 条，含 wjp/ria/final_risk/carma
+- `/api/triage?pi=0.05&recall=0.8` → thr=88, PPV=0.103, NRR=9.8, 每千复核137
+- `index.html` / `app.js` 静态 200
+
+## 扩展路线（工程化 next）
+- **全文 CARMA/表1 基线均衡**：接 PDF 全文抽取（UniProt/PDF parser）替换摘要近似 → 覆盖率大幅上升。
+- **ClinicalTrials.gov 交叉核对**：NCT ↔ 发表 ↔ 结果回报合规（FDAAA 800）。
+- **Retraction Watch 数据库**联动 + 增量监控。
+- **多模型 RIA 在线编排**（key 池/重试/成本闸），把离线缓存换成按需 + 缓存混合。
+- **RBAC + 审计日志**（谁复核、判定、依据），做成机构级合规工具。
+
+## 免责
+仅用于辅助研究者/期刊/机构的人工复核排序，不构成对任何研究“造假”的判定；
+gold label 字段为演示/评估用，对真实新用户应隐藏。
