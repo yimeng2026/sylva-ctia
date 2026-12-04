@@ -1,0 +1,80 @@
+{
+ "3model": {
+  "n": 225,
+  "pos": 106,
+  "singles": {
+   "gpt": 0.7779,
+   "claude": 0.6984,
+   "gemini": 0.7314
+  },
+  "ensemble": {
+   "median": 0.7468,
+   "mean": 0.7531,
+   "rank": 0.7299,
+   "vote": 0.6773
+  },
+  "best_single": "gpt",
+  "rank_vs_best": {
+   "delta": -0.048,
+   "ci": [
+    -0.0683,
+    -0.0056
+   ],
+   "p": 0.022
+  },
+  "median_vs_best": {
+   "delta": -0.031,
+   "ci": [
+    -0.0684,
+    -0.0077
+   ],
+   "p": 0.012
+  },
+  "prevalence": 0.471,
+  "calibration": {
+   "gpt": 0.68,
+   "claude": 0.745,
+   "gemini": 0.742
+  }
+ },
+ "4model": {
+  "n": 67,
+  "pos": 42,
+  "singles": {
+   "gpt": 0.8882,
+   "claude": 0.8396,
+   "gemini": 0.8212,
+   "qwen": 0.6855
+  },
+  "ensemble": {
+   "median": 0.8855,
+   "mean": 0.8376,
+   "rank": 0.8414,
+   "vote": 0.7356
+  },
+  "best_single": "gpt",
+  "rank_vs_best": {
+   "delta": -0.0468,
+   "ci": [
+    -0.1268,
+    -0.0029
+   ],
+   "p": 0.044
+  },
+  "median_vs_best": {
+   "delta": -0.0027,
+   "ci": [
+    -0.0939,
+    -0.0015
+   ],
+   "p": 0.042
+  },
+  "prevalence": 0.627,
+  "calibration": {
+   "gpt": 0.706,
+   "claude": 0.76,
+   "gemini": 0.778,
+   "qwen": 0.633
+  }
+ }
+}
