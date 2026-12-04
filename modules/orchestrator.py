@@ -106,7 +106,22 @@ def adjudicate(rec, keys=None, models=None, timeout=40, workers=4):
         out["mean"] = round(statistics.fmean(scores), 1)
         out["spread"] = round(max(scores) - min(scores), 1)
         out["disagreement"] = out["spread"] >= 40  # wide gap -> human review
-        out["final"] = out["median"]
+        # Evidence (Ensemble-Calibration-RIA study, this repo research/):
+        # ensembling does NOT beat the best single model; equal-weight ensembles
+        # are significantly worse and even stacking assigns NEGATIVE weight to weak
+        # models. So we default to MODEL SELECTION (strongest model if present),
+        # keep median only as a reference. Absolute scores are overconfident -> use
+        # percentile / high-prior subgroups, never a raw score>50 decision.
+        STRONGEST = "gpt"
+        if STRONGEST in present and members[STRONGEST].get("score") is not None:
+            out["final"] = members[STRONGEST]["score"]
+            out["strategy"] = "model-selection"
+        else:
+            out["final"] = out["median"]
+            out["strategy"] = "median-fallback"
+        out["guidance"] = ("集成不敌最佳单模型(见 research/Ensemble-Calibration-RIA)；"
+                           "默认用最强模型，median 仅对照；绝对分 overconfident，"
+                           "请配合百分位/高先验子群，勿用 score>50 独立判定。")
     else:
         out["final"] = None
     return out
