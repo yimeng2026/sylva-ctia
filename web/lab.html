@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CTIA · 合规实验室</title>
+<style>
+:root{--bg:#0c1017;--card:#141b26;--fg:#e6edf3;--mut:#8b98a9;--acc:#4cc2ff;--warn:#ffbf47;--bad:#ff6b6b;--ok:#3ddc97;--line:#243043}
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 -apple-system,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--acc)}
+.wrap{max-width:1080px;margin:0 auto;padding:24px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mut);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:780px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,input{background:#0f1620;border:1px solid var(--line);color:var(--fg);padding:8px 12px;border-radius:8px;font-size:13px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}
+pre{background:#0a0f16;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;font-size:12px;max-height:260px}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;margin:2px}
+.b-ok{background:#10331f;color:var(--ok)}.b-bad{background:#3a1414;color:var(--bad)}.b-mut{background:#1a2330;color:var(--mut)}
+.banner{background:#1a1408;border:1px solid #4a3a14;border-radius:12px;padding:14px;margin-bottom:16px}
+.banner b{color:var(--warn)}
+.tag{color:var(--mut);font-size:12px}
+</style></head><body><div class="wrap">
+<h1>CTIA · 合规实验室</h1><div class="sub">RBAC · 防篡改审计 · 多模型在线编排 · EuropePMC 全文 CARMA · CrossRef 交叉核对 — 全部本机可跑</div>
+<div class="banner">
+<b>诚实结论（本轮实测，非承诺）：</b><br>
+① EuropePMC 全文抽取：撤稿组 <b>30/30 命中PMCID、29/30 拉到全文、26/30 抽出 mean±SD（87%）</b>，远优于摘要级 8%。<br>
+② 但 CARMA 统计 flag <b>无判别力</b>：撤稿组 38% vs 正常组 50%（按可算子集）→ 仅作可复算证据线索，不进风险分。<br>
+③ CrossRef 交叉核对：对这批 Hindawi 批量撤稿 <b>agreement=0%</b>（PubMed 有标、CrossRef 未回填）→ 适合监控新撤稿，不适合验证历史撤稿。<br>
+④ 多模型在线编排可用（median+分歧+降级），但<b>绝对分普遍偏高</b>，只用于相对排序/触发人工复核，不用 score&gt;50 判假。
+</div>
+
+<div class="grid">
+<div class="card"><h3>① 登录（RBAC 演示）</h3>
+<div class="row"><select id="who"><option>admin</option><option>reviewer</option><option>auditor</option><option>viewer</option></select>
+<input id="pw" type="password" placeholder="密码" value="ctia-demo"><button onclick="login()">登录</button></div>
+<div id="whoami" class="tag">未登录</div></div>
+
+<div class="card"><h3>② 防篡改审计链</h3>
+<div class="row"><button onclick="verify()">校验链完整性</button><button onclick="adjudicate()">写一条复核(需reviewer+)</button></div>
+<pre id="audit">—</pre></div>
+
+<div class="card"><h3>③ 多模型在线编排</h3>
+<div class="row"><input id="pmid1" placeholder="PMID" value="38606653"><button onclick="runOrch()">编排 4 模型</button><span class="tag">需 RELAY_API_KEYS</span></div>
+<pre id="orch">—</pre></div>
+
+<div class="card"><h3>④ EuropePMC 全文 CARMA</h3>
+<div class="row"><input id="pmid2" placeholder="PMID" value="35941979"><button onclick="runFT()">抽取</button></div>
+<pre id="ft">—</pre></div>
+
+<div class="card"><h3>⑤ CrossRef 撤稿交叉核对</h3>
+<div class="row"><input id="doi" placeholder="DOI" value="10.1155/2022/8065313"><button onclick="runXref()">核对</button></div>
+<pre id="xref">—</pre></div>
+</div>
+<p style="margin-top:20px"><a href="/">← 返回审计看板</a></p>
+</div>
+<script>
+let TOK=localStorage.getItem('ctia_tok')||'';
+async function api(m,p,b){const h={'Content-Type':'application/json'};if(TOK)h['X-Auth-Token']=TOK;
+const r=await fetch(p,{method:m,headers:h,body:b?JSON.stringify(b):undefined});
+let j={};try{j=await r.json()}catch(e){}return{code:r.status,j};}
+function show(id,x){document.getElementById(id).textContent=typeof x==='string'?x:JSON.stringify(x,null,1);}
+async function login(){const u=document.getElementById('who').value;const p=document.getElementById('pw').value;
+const {code,j}=await api('POST','/api/login',{username:u,password:p});
+if(code==200){TOK=j.token;localStorage.setItem('ctia_tok',TOK);
+document.getElementById('whoami').innerHTML='已登录 <span class="badge b-ok">'+j.role+'</span> 权限:'+j.permissions.join(', ');}
+else show('whoami','登录失败 '+code);}
+async function verify(){const {code,j}=await api('GET','/api/audit/verify');
+const b=document.createElement('div');if(code==401||code==403){show('audit','需要 audit.verify 权限（'+code+'）');return;}
+show('audit','链完整性: '+(j.intact?('完好('+j.entries+' 条)'):'⚠ 断裂 seq='+j.first_bad_seq+'('+j.reason+')'));
+const l=await api('GET','/api/audit/list?n=8');if(l.code==200){show('audit',document.getElementById('audit').textContent+'\n最近事件:\n'+l.j.entries.map(e=>e.seq+' '+e.actor+' '+e.action).join('\n'));}}
+async function adjudicate(){const {code,j}=await api('POST','/api/adjudicate',{pmid:document.getElementById('pmid1').value,decision:'escalate',note:'lab demo'});
+if(code==403)show('audit','越权被拒(403)——viewer 不能复核。这正是 RBAC 生效。');
+else show('audit',JSON.stringify(j));}
+async function runOrch(){show('orch','编排中（4 模型并发，可能 20-40s）…');const {code,j}=await api('POST','/api/orchestrate',{pmid:document.getElementById('pmid1').value});
+if(code==401){show('orch','未登录');return;}show('orch',JSON.stringify(j));}
+async function runFT(){show('ft','抽取中…');const {code,j}=await api('GET','/api/fulltext/'+document.getElementById('pmid2').value);show('ft',JSON.stringify(j));}
+async function runXref(){show('xref','核对中…');const {code,j}=await api('GET','/api/xref?doi='+encodeURIComponent(document.getElementById('doi').value));show('xref',JSON.stringify(j));}
+if(TOK)document.getElementById('whoami').textContent='已恢复登录态';
+</script></body></html>

@@ -1,7 +1,16 @@
 # CTIA — Clinical Trial Integrity Audit（临床试验智能审计平台）
 
 可运行的研究诚信智能审计工程原型：**多信号融合 + 期刊内混杂控制 + 基率感知分诊**。
-v0.1.0 · 生成 2026-12-04 · 零第三方依赖 · 离线可跑
+v0.2.0 · 生成 2026-12-04 · 零第三方依赖 · 离线可跑
+
+## v0.2 新增（本轮，全部实测）
+- **RBAC + 防篡改审计日志**（4 角色最小权限；hash 链式 append-only，篡改可检测，复用 FLORA lineage 思想）。
+- **多模型在线编排**（gpt/claude/gemini/qwen 并发，median 集成 + 分歧 + 缺模型降级）。
+- **EuropePMC 全文抽取 CARMA**（撤稿组全文可抽率 ~87%，远优于摘要级）。
+- **CrossRef 撤稿交叉核对 + 增量监控**。
+- 合规实验室页：`http://localhost:8770/lab.html`。四项**真实结果与两个负结果**见 **`FINDINGS.md`**（CARMA flag 无判别力、CrossRef 对历史撤稿 agreement=0、编排绝对分校准偏——均如实标注）。
+
+演示账号（仅本机；`data/users.json`/`audit.jsonl` 不入库）：`admin/reviewer/auditor/viewer`，密码 `ctia-demo`（或设 `CTIA_DEMO_PASSWORD`）。
 
 ## 快速开始（Windows）
 ```powershell

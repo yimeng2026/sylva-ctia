@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 .venv/
 *.log
+# access-control runtime artifacts (contain password hashes / audit chain / secret)
+data/users.json
+data/users.json.secret
+data/audit.jsonl
+*.secret
