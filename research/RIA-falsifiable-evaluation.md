@@ -4,7 +4,7 @@
 
 **作者**：（按作者要求留空）
 **单位**：（按作者要求留空）
-**状态**：研究原型配套方法学报告。含多项负结果与连续自我证伪—纠正（年份、期刊、基率、全文 CARMA、外部源、编排校准）。
+**状态**：研究原型配套方法学报告。含多项负结果与连续自我证伪—纠正（年份、期刊、基率、全文 CARMA、外部源、编排校准、跨方法融合）。
 **日期**：2026-12-03
 **可复现性**：仅用 PubMed 公开题录/摘要，无个体患者数据；脚本与数据见 `pilot/`。
 
@@ -16,9 +16,9 @@
 
 **方法**：构建两版 PubMed 金标集：(i) 池化集（300 撤稿 + 300 未撤稿 RCT）；(ii) **年份匹配集**（2022–2023 内正负同年配对，n=427）。两臂零样本判定器（六域 RIA rubric vs 朴素直判），输入**剥离一切撤稿泄漏**。评价采用：匹配随机零模型、配对 bootstrap、Benjamini–Hochberg、整数 KILL；并加入**非-LLM 元数据基线**（作者数、摘要长度、词数、年份）。关键：用**分层（同年内）AUC** 剔除年份混淆。
 
-**结果**：(1) **池化集被年份与期刊双重混淆**：元数据基线（含年份）AUC 高达 0.95–0.98；且撤稿阳性高度集中于少数大规模撤稿期刊（Comput Math Methods Med、Biomed Res Int、Contrast Media Mol Imaging、Dis Markers 等），与阴性期刊几乎不相交（仅 1 个重叠）。(2) **年份匹配 + 同年内分层 AUC**：元数据特征塌至 0.44–0.475（p>0.8），LLM RIA 仍 0.863。(3) **进一步期刊内分层**（同一撤稿高发期刊内比较被撤 vs 未被撤，n=464）：元数据特征全塌（0.38–0.53，p>0.15），**LLM RIA 降至 0.697（95%CI 0.649–0.746，vs 期刊内随机 p=0.0003）但依然稳健**；朴素直判 0.587。(4) **跨模型**：期刊内 RIA 真信号在 gpt-5.4（0.697）、gemini-3-pro（0.718）、claude-sonnet-4-6（0.688）、qwen3.8-flash（0.674）四模型均显著（p≤0.001），元数据无信号；在**独立新选的 6 刊**上重跑四模型，RQ1 仍全部显著（0.599–0.680，p<0.05），但“结构优于裸判”仅 gpt-5.4/gemini 显著，claude/qwen 不显著——RQ2 跨模型与跨数据子集皆不稳。(5) **真实基率下的精确率**：在召回 0.8 时 FPR≈0.37，按 ROC 换算 PPV——撤稿率 π=0.5%/1%/5%/10%/25% 时 PPV 仅约 1.1%/2.1%/10%/19%/42%；π=1% 下每检出 1 个真问题研究约伴随 ~46 个假阳性。(6) **预筛为均匀 2× 弱富集、PPV 对阈值不敏感**，仅在**高先验子群**（如撤稿高发期刊，π≈25%→PPV≈42%）实用；11 刊 n=781 扩样复现主结果（期刊内 RIA 0.674，CI 0.634–0.714；RQ2 +0.108）。(7) **连续自证伪**：全文级 CARMA 统计 flag 无判别力（撤稿 38% vs 正常 50%）；CrossRef 对历史批量撤稿 agreement=0%（仅宜监控新撤稿）；多模型在线编排绝对分校准偏（正常试验亦判 82–87），判别力只在相对排序。
+**结果**：(1) **池化集被年份与期刊双重混淆**：元数据基线（含年份）AUC 高达 0.95–0.98；且撤稿阳性高度集中于少数大规模撤稿期刊（Comput Math Methods Med、Biomed Res Int、Contrast Media Mol Imaging、Dis Markers 等），与阴性期刊几乎不相交（仅 1 个重叠）。(2) **年份匹配 + 同年内分层 AUC**：元数据特征塌至 0.44–0.475（p>0.8），LLM RIA 仍 0.863。(3) **进一步期刊内分层**（同一撤稿高发期刊内比较被撤 vs 未被撤，n=464）：元数据特征全塌（0.38–0.53，p>0.15），**LLM RIA 降至 0.697（95%CI 0.649–0.746，vs 期刊内随机 p=0.0003）但依然稳健**；朴素直判 0.587。(4) **跨模型**：期刊内 RIA 真信号在 gpt-5.4（0.697）、gemini-3-pro（0.718）、claude-sonnet-4-6（0.688）、qwen3.8-flash（0.674）四模型均显著（p≤0.001），元数据无信号；在**独立新选的 6 刊**上重跑四模型，RQ1 仍全部显著（0.599–0.680，p<0.05），但“结构优于裸判”仅 gpt-5.4/gemini 显著，claude/qwen 不显著——RQ2 跨模型与跨数据子集皆不稳。(5) **真实基率下的精确率**：在召回 0.8 时 FPR≈0.37，按 ROC 换算 PPV——撤稿率 π=0.5%/1%/5%/10%/25% 时 PPV 仅约 1.1%/2.1%/10%/19%/42%；π=1% 下每检出 1 个真问题研究约伴随 ~46 个假阳性。(6) **预筛为均匀 2× 弱富集、PPV 对阈值不敏感**，仅在**高先验子群**（如撤稿高发期刊，π≈25%→PPV≈42%）实用；11 刊 n=781 扩样复现主结果（期刊内 RIA 0.674，CI 0.634–0.714；RQ2 +0.108）。(7) **连续自证伪**：全文级 CARMA 统计 flag 无判别力（撤稿 38% vs 正常 50%）；CrossRef 对历史批量撤稿 agreement=0%（仅宜监控新撤稿）；多模型在线编排绝对分校准偏（正常试验亦判 82–87），判别力只在相对排序。(8) **跨方法融合**：与确定性法证（GRIM，经 877 行 100% 人工核对）置于同一可证伪框架——GRIM 期刊内分层 AUC 0.649 与 LLM-RIA 0.607 相当且两者几乎独立（Spearman ρ=0.18）；融合显著优于 RIA 单独（置换 p=0.013），但相对最佳单信号 ΔAUC=+0.001，95%CI [−0.064,+0.060]，残差覆盖 62.9% 低于基率 71.3% ⇒ **互补不成立（NO-ADDITIONAL-SIGNAL）**。
 
-**结论**：控制年份与期刊后，LLM 仅凭题录+摘要仍能**稳健地高于随机预测撤稿（期刊内 AUC≈0.70）**，且该信号**不可被元数据/年份/期刊解释**——即检测的是试验级文本诚信信号；但真实幅度约 0.70，而非池化高估的 0.86–0.88。“结构化 rubric 优于朴素直判”单模型成立但**跨模型不稳**。本文贡献：把**可证伪协议 + 年份/期刊双重混杂控制**引入 RIA 自动化，并示范多次“被自己协议抓出的高估—纠正”（年份、期刊、基率、全文 CARMA、外部源、编排校准）。
+**结论**：控制年份与期刊后，LLM 仅凭题录+摘要仍能**稳健地高于随机预测撤稿（期刊内 AUC≈0.70）**，且该信号**不可被元数据/年份/期刊解释**——即检测的是试验级文本诚信信号；但真实幅度约 0.70，而非池化高估的 0.86–0.88。“结构化 rubric 优于朴素直判”单模型成立但**跨模型不稳**。本文贡献：把**可证伪协议 + 年份/期刊双重混杂控制**引入 RIA 自动化，并示范多次“被自己协议抓出的高估—纠正”（年份、期刊、基率、全文 CARMA、外部源、编排校准、跨方法融合）。
 
 **关键词**：研究诚信评估；循证医学；大语言模型；可证伪；混杂控制；分层 AUC；撤稿
 
@@ -142,6 +142,19 @@
 - **CrossRef 对历史批量撤稿 agreement=0%**：Retraction Watch 主机在本环境不可达，改用 CrossRef publisher-declared 元数据交叉核对——撤稿组 20/25 被 CrossRef 收录但 `is-retracted`/`update-to` 均未标（**agreement 0%**），正常组 14/14 一致。→ **CrossRef 对 Hindawi/Wiley 大规模撤稿回填系统性滞后，适合监控新近撤稿、不适合验证历史撤稿**；本文撤稿标签的权威来源仍是 PubMed `Retracted Publication[pt]`。
 - **多模型在线编排的绝对分校准偏**：gpt/claude/gemini/qwen 四路并发、median 集成、分歧与缺模型降级机制可用（端到端 present=4、median=76、spread=23），但两条**正常**试验亦被判 82–87 高分 → **绝对分普遍偏高、不可用 `score>50` 判假，判别力只在相对排序**，与 §3.6 基率结论一致。
 
+### 3.8 与确定性法证（GRIM）的互补性检验：跨方法融合同样不敌最佳单信号
+在 877 行 (mean, n) 配对已 **100% 人工核对**的 154 篇子集上（3 个可用期刊层、133 篇入算；Dis Markers / Int Wound J 因无对照被剔除），把本文的语义信号与确定性法证信号放在同一可证伪框架下比较：
+
+| 信号 | 期刊内分层 AUC |
+|---|---|
+| LLM-RIA（gpt-5.4，题录+摘要） | 0.607 |
+| GRIM 人工核对不相容率 | **0.649** |
+| 融合（期刊内百分位 rank-sum） | 0.655 |
+
+两信号几乎独立（Spearman ρ=0.178，互补前提满足）；融合显著优于 RIA 单独（期刊内置换 p=0.013），但相对**最佳单信号（GRIM）**的配对 bootstrap ΔAUC = +0.001，95%CI [−0.064, +0.060] → 按预注册判据 **F3 = NO-ADDITIONAL-SIGNAL**。残差分析同向：RIA 期刊内下半区的 35 篇撤稿论文中 GRIM 真红旗覆盖 62.9%，**低于**全体撤稿论文 71.3% 的基率，即 GRIM 不能专门捞回 RIA 漏掉的论文。
+
+**两点含义**：(i) 与姊妹篇"多模型集成不敌最佳单模型"在**跨方法维度**同构复现——融合的前提是残差互补，本数据中不存在；(ii) 提纯输入（人工核对）后的确定性法证信号，其判别力可与 LLM 语义判官相当甚至略高，提示"语义优于算术"的直觉不应被当作默认结论。完整报告见 SFRA `F3_REPORT.md`。
+
 ---
 
 ## 4. 讨论
@@ -197,8 +210,12 @@
 8. Page MJ, et al. The PRISMA 2020 statement. *BMJ*. 2021;372:n71. doi:10.1136/bmj.n71.
 9. Guyatt GH, et al. GRADE: an emerging consensus on rating quality of evidence. *BMJ*. 2008;336:924–926. doi:10.1136/bmj.39489.470347.AD.
 10. Retraction Watch Database. https://gitlab.com/crossref/retraction-watch-data.
+11. Brown NJL, Heathers JAJ. The GRIM test: A simple technique detects numerous anomalies in the reporting of results in psychology. *Soc Psychol Personal Sci*. 2017;8(4):363–369. doi:10.1177/1948550616673876.（注意：网络常见的 `10.1177/1948550616683016` 经 CrossRef 解析为另一篇论文，系误引）
+12. Nuijten MB, Hartgerink CHJ, van Assen MALM, Epskamp S, Wicherts JM. The prevalence of statistical reporting errors in psychology (1985–2013). *Behav Res Methods*. 2016;48(4):1205–1226. doi:10.3758/s13428-015-0664-2.
+13. Anaya J. The GRIMMER test. *PeerJ Preprints*. 2016;4:e2400v1. doi:10.7287/peerj.preprints.2400v1；Heathers JA, Anaya J, van der Zee T, Brown NJL. SPRITE. *PeerJ Preprints*. 2018;6:e26968v1. doi:10.7287/peerj.preprints.26968v1.
+14. 本生态姊妹篇（未正式发表）：*Ensemble-Calibration-RIA.md*（集成/stacking 不敌最佳单模型）；SFRA *paper/GRIM-human-verified-evaluation.md* 与 *F3_REPORT.md*（GRIM 全量人工核对与跨方法互补性）。
 
 ---
 
 ## 11. 数据与脚本
-`pilot/`：`expand_gold.py`、`matched_gold.py`、`yearmatched.py`、`withinjournal_fetch.py`（取数/防泄漏/年份匹配/期刊内匹配）、`ria_judge.py`/`bare_gpt_judge.py`/`judge_matched.py`/`judge_wj.py`/`wj_multimodel.py`（判定）、`metadata_baseline.py`/`confound.py`/`matched_meta.py`/`journal_diag.py`（元数据与混淆诊断）、`falsify_compare.py`/`final_matched.py`/`matched_paired.py`/`wj_eval.py`/`gemini_wj_eval.py`（可证伪 + 分层 AUC）、`multi_model.py`（跨模型）。无个体患者数据。
+`pilot/`：`expand_gold.py`、`matched_gold.py`、`yearmatched.py`、`withinjournal_fetch.py`（取数/防泄漏/年份匹配/期刊内匹配）、`ria_judge.py`/`bare_gpt_judge.py`/`judge_matched.py`/`judge_wj.py`/`wj_multimodel.py`（判定）、`metadata_baseline.py`/`confound.py`/`matched_meta.py`/`journal_diag.py`（元数据与混淆诊断）、`falsify_compare.py`/`final_matched.py`/`matched_paired.py`/`wj_eval.py`/`gemini_wj_eval.py`（可证伪 + 分层 AUC）、`multi_model.py`（跨模型）。跨方法互补性分析见 SFRA 仓 `f3_complementarity.py`（结果 `data/f3_result.json`、`data/f3_papers.csv`，输入为 877 行全量人工核对表 `data/checked_checklist_final.csv` 与本文 RIA 分数缓存）。无个体患者数据。
