@@ -63,3 +63,19 @@ web/                 深色看板：KPI · 队列 · 证据卡 modal · 分诊�
 ## 免责
 仅用于辅助研究者/期刊/机构的人工复核排序，不构成对任何研究“造假”的判定；
 gold label 字段为演示/评估用，对真实新用户应隐藏。
+
+## MCIA 并入（营销主张/器械层，v0.2 之后）
+
+本仓新增**同族审计器 MCIA**，把可证伪纪律从"试验层"延伸到"营销主张层"，与 `sylva-sfra`（统计法证层）合成完整 RIA 三层。
+
+```powershell
+python modules/mcia.py selftest   # 自检（判出伪造/放行干净）
+python modules/mcia.py device     # 5 例器械/临床主张审计表
+```
+
+- `modules/mcia.py` —— 主张/营销层审计器（纯 stdlib）。
+- `data/mcia_device_claims.json` —— 质子重离子 / Neuralink / 医疗AI诊断 / CAR-T / NK回输 五例记录。
+- `research/mcia-device-claims/MCIA_对外技术报告.md` —— 方法学 + 五例报告。
+- 详见根目录 `MCIA-INTEGRATION.md`。registry 脊柱在 `yimeng2026/evidence-schema` main。
+
+> 免责延续：仅辅助人工复核，不构成对任何研究/产品"造假"的判定；一律 Under Suspicion，可被一手证据翻案。
