@@ -1,0 +1,159 @@
+[
+  {
+    "id": "MC-PROTON-90CURE-001",
+    "claim": "质子重离子治疗『治愈率90%以上』",
+    "audited": "2026-12-06",
+    "product_layer": {
+      "verdict": "STRUCTURALLY_CLEAN",
+      "tier": "externally_validated",
+      "anchors": {
+        "device_reg": "重离子质子放射治疗系统=甲类大型医用设备,需NHC配置许可(十四五规划60台,2024增8台)",
+        "operator": "上海市质子重离子医院(2015运营,暨复旦附属肿瘤医院质子重离子中心)",
+        "clinical_eval": "2026版《质子重离子放射治疗患者生存报告》(sphic.org.cn)",
+        "price": "单一疗程27.8万元(上海),住院总费约33万,不纳入基本医保"
+      }
+    },
+    "marketing_layer": {
+      "verdict": "OVERCLAIM",
+      "issues": [
+        "『90%+』是选定亚组/分期数字,非普适治愈率:全人群5年总生存率仅70.4%;0-Ⅰ期83.8%、Ⅱ期82.1%;局限期前列腺癌5年OS 97.2%;初治鼻咽癌93.8%;早期非小细胞肺癌73.8%;胰腺癌3年OS 33.1%",
+        "把『总生存率/局部控制』偷换成『治愈』(survival≠cure)",
+        "忽略禁忌/不适用:远处转移、血液系统肿瘤(白血病/骨髓瘤)、空腔脏器(胃/结直肠)、同部位2次以上放疗 均不适用",
+        "专家明示:多数肿瘤常规光子放疗已足够,『不是设备越贵越有效,而是是否用对了人』"
+      ]
+    },
+    "must_fail_sentence": "若该中心对『远处转移或血液系统肿瘤』队列报告≥90%治愈,则宣传被否;反之若『90%』仅指选定早中期实体瘤的局部控制/5年生存且明示分母,则撤销OVERCLAIM。",
+    "evidence_tier": "externally_validated(产品/生存报告) / overclaim-flagged(营销)",
+    "sources": [
+      "sphic.org.cn 2026生存报告",
+      "新京报 2025-06-18",
+      "家庭医生在线 2025-06-22",
+      "人民日报健康时报 2015-07-27"
+    ],
+    "project_id": "155-N-高端医疗器械"
+  },
+  {
+    "id": "MC-NEURALINK-RESTORE-001",
+    "claim": "Neuralink 脑机接口『恢复(瘫痪者)全身功能/行走』",
+    "audited": "2026-12-06",
+    "product_layer": {
+      "verdict": "STRUCTURALLY_CLEAN",
+      "tier": "machine_checked(真实/已获批试验,无同行评审结果)",
+      "anchors": {
+        "nct": "PRIME NCT06429735; CAN/UAE/GB-PRIME; CONVOY NCT06710626; VOICE NCT07224256; LINK关键性(2026-11获批)",
+        "ethics": "FDA IDE(2023-05); 美IRB/加/英MHRA-HRA-REC",
+        "device_reg": "试验性,未获FDA上市批准;Blindsight/语音获Breakthrough Device Designation(≠批准)",
+        "data": "首例2024-01;截至2026-01约21受试者;光标~10-11 BPS;语音~50 wpm(会议摘要,非同行评审)"
+      }
+    },
+    "marketing_layer": {
+      "verdict": "OVERCLAIM",
+      "issues": [
+        "厂商自述(2026-11):设备『不能治愈瘫痪,也无法恢复身体运动/感觉/语言』——与『恢复全身功能』直接冲突",
+        "实际能力=意念操控数字设备(光标/键盘/语音),非肢体运动/行走",
+        "『行走』属另一范式(脑-脊髓接口,如Onward/EPFL Nature 2023)",
+        "结果多来自直播/社媒;截至2026-10无同行评审临床论文;长期耐久未知;样本仅20余例",
+        "设备未获任何监管上市批准"
+      ]
+    },
+    "must_fail_sentence": "若N1在获批适应证下使瘫痪者恢复自主肢体运动/行走(非仅数字设备控制),则OVERCLAIM撤销;按厂商自述不成立。",
+    "evidence_tier": "machine_checked(产品/试验真实) / overclaim-flagged(营销;被厂商自述否证)",
+    "sources": [
+      "engineering.pitt.edu(MS)",
+      "insidedeeptech 2026-10",
+      "futurehumanwiki",
+      "上观新闻 2026-11-26",
+      "科学网 2025-08"
+    ],
+    "project_id": "155-N-脑机接口"
+  },
+  {
+    "id": "MC-CART-YIKAIMA-001",
+    "claim": "阿基仑赛(奕凯达) 120万一针治愈癌症",
+    "product_layer": {
+      "verdict": "STRUCTURALLY_CLEAN",
+      "tier": "externally_validated",
+      "anchors": {
+        "drug_reg": "国药准字S20210019",
+        "approval": "NMPA 2021-06-23",
+        "realworld": "bORR83.1%/bCR67.2%/2yOS75.2%",
+        "rct": "ZUMA-7 HR0.73"
+      }
+    },
+    "marketing_layer": {
+      "verdict": "OVERCLAIM",
+      "issues": [
+        "治愈丢基率(bCR67.2%,非100%)",
+        "越适应症范围(仅r/r LBCL非泛癌)",
+        "混淆医保(奕凯达未进基本医保;首个进医保为瑞基奥仑赛28.86万)"
+      ]
+    },
+    "must_fail_sentence": "若称奕凯达获批泛癌种一线且治愈率100%,或称奕凯达已纳入国家基本医保,即被批准文号/适应症/医保目录否证",
+    "evidence_tier": "externally_validated(产品)/overclaim-flagged(营销)",
+    "project_id": "155-F-重大疾病防治与创新药研发"
+  },
+  {
+    "id": "MC-NK-CELL-ANTICANCER-001",
+    "claim": "NK/NKT/CIK/GP96 免疫细胞回输『增强免疫·消除结节·预防/治疗癌症·有效率80-90%』(收费)",
+    "audited": "2026-12-06",
+    "product_layer": {
+      "verdict": "NOT_APPROVED",
+      "tier": "externally_validated(监管定性)",
+      "anchors": {
+        "drug_reg": "缺失:国家仅批准CAR-T类细胞治疗产品上市;NK/NKT/CIK/GP96/DC均未获NMPA批准用于临床(南方+2021;风雷财经2026)",
+        "regulation": "2015-06-29 原卫计委取消第三类医疗技术准入,自体免疫细胞(T/NK)治疗仅能按临床研究、不得进入临床收费应用;国务院818号令(2026-05-01施行)要求三甲机构+伦理审查+不得向受试者收费,转化未经批准不得收费",
+        "ethics": "商业收费回输普遍无伦理批号/无注册临床研究",
+        "data": "无获批产品、无前瞻性多中心RCT支持『防癌/消结节/替代标准治疗』"
+      }
+    },
+    "claim_layer": {
+      "verdict": "FABRICATED_OR_UNSUBSTANTIATED",
+      "issues": [
+        "宣称『预防癌症/消除肺结节/防新冠/有效率80-90%/永不复发』——无批准产品、无RCT,属编造/无依据",
+        "把研究阶段的NK『广谱抗肿瘤』机制,偷换成可收费的临床疗效(Indicator→Metric越界)",
+        "真实危害案例:重庆康赛NK+GP96 79.8万(一审判退款);济南天桥医院NKT/CIK成本<3000元/针却收费>10万(2025-03联合调查组责成停止);张煜/陆巍2021『一次3万』疑致人财两空",
+        "连卖方科普亦自认:『不能替代手术/放化疗/靶向,无法保证肿瘤消退或治愈,未纳入医保,全自费』"
+      ]
+    },
+    "must_fail_sentence": "若某NK/CIK/GP96产品取得NMPA药品注册证且有前瞻性多中心RCT支持其『防癌/消结节/替代标准治疗』宣称,则判为成立;截至2026-12,除CAR-T外无任何免疫细胞产品获批常规收费临床,该宣称不成立且涉嫌违反818号令/2015年规定。",
+    "evidence_tier": "externally_validated(监管定性:未获批) / FABRICATED_OR_UNSUBSTANTIATED(营销宣称)",
+    "sources": [
+      "南方+/南方周末 2021-04(张煜事件)",
+      "风雷财经 2026-07/10(康赛79.8万案)",
+      "搜狐/头条 2026 卖家科普自述(不替代标准治疗)"
+    ],
+    "project_id": "155-F-重大疾病防治与创新药研发"
+  },
+  {
+    "id": "MC-AIDX-99REPLACE-001",
+    "claim": "医疗AI诊断『准确率>99%,可替代医生』",
+    "audited": "2026-12-06",
+    "product_layer": {
+      "verdict": "STRUCTURALLY_CLEAN",
+      "tier": "externally_validated",
+      "anchors": {
+        "device_reg": "IDx-DR/LumineticsCore FDA De Novo DEN180001(2018,首个自主AI诊断);EyeArt FDA 510(k) K200667/K223357+EU-MDR IIb;中国NMPA三类证:CARE(Airdoc 2020)/EyeWisdom(2024)/AI-100(百度2022)/VoxelCloud/AIDRScreening(2019)",
+        "clinical_eval": "IDx-DR关键试验 敏感度87%/特异度91%(>轻度DR);监管获批DR-AI荟萃分析(82研究/887,244例/25设备/28国)",
+        "performance_data": "荟萃合并 敏感度0.93(0.91-0.95)/特异度0.90(0.87-0.92);IDx-DR单设备荟萃 0.95/0.91,AUC0.95"
+      }
+    },
+    "marketing_layer": {
+      "verdict": "OVERCLAIM",
+      "issues": [
+        "『>99%』与一手汇总不符:监管获批DR-AI合并敏感度0.93/特异度0.90(93%/90%),非>99%;即便最优单设备IDx-DR也仅0.95/0.91",
+        "『可替代医生』越界:这些是单一病种(糖尿病视网膜病变)筛查器,非通用诊断;荟萃明确应『辅助临床判断』、并警示过度诊断(over-diagnosis)",
+        "真实世界特异度下降:不可分级图像/低收入场景假阳性升高(荟萃meta-regression显著)",
+        "基率陷阱:低患病率筛查下90%特异度仍产生大量假阳性(PPV低,需按基率评估)",
+        "多数获批仅覆盖窄适应证;跨人群泛化/算法偏倚/上市后性能漂移是已知隐患"
+      ]
+    },
+    "must_fail_sentence": "若某获批AI诊断在前瞻性多中心真实部署中敏感度与特异度均≥99%,且覆盖医生全流程诊断(非单一病种筛查),则OVERCLAIM撤销;按现有汇总0.93/0.90+厂商『辅助』定位,不成立。",
+    "evidence_tier": "externally_validated(产品/监管+荟萃) / overclaim-flagged(营销)",
+    "sources": [
+      "ScienceDirect IDX-DR meta 2025",
+      "PMC regulator-approved DR-DL meta 2025(82研究)",
+      "NMPA三类证清单(见meta Table2)"
+    ],
+    "project_id": "155-D-医疗AI应用中试基地"
+  }
+]
